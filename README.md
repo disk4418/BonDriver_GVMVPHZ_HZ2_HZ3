@@ -1,4 +1,8 @@
-# BonDriver_GVMVPHZ
+# BonDriver_GVMVPHZ_HZ2_Hz3
+
+## クレジット / 謝辞
+
+このリポジトリは、waya0125氏の [BonDriver_GVMVPHZ](https://github.com/waya0125/BonDriver_GVMVPHZ) をベースに作成しています。
 
 I-O DATA の USB テレビチューナー GV-MVP/HZ を、Windows の TVTest・EDCB で使う BonDriver（`IBonDriver2`）です。  
 WinUSB で機器を直接操作するので、純正ドライバーは不要です。  
@@ -21,24 +25,20 @@ WinUSB で機器を直接操作するので、純正ドライバーは不要で�
 
 B-CAS の復号は、元と同じく本体のスロットのカードで行います。詳細は [docs/GV-MVP-HZ2.md](docs/GV-MVP-HZ2.md) にあります。
 
-## 関連プロジェクト
-
-- GV-MVP/VZ（`04bb:052b`）の BonDriver: nuIlpointer 氏の [BonDriver_GVMVPVZ](https://github.com/nuIlpointer/BonDriver_GVMVPVZ)
-- Linux の録画コマンド（VZ・HZ 両対応）: [recgvmvp](https://github.com/waya0125/recgvmvp)
-- 手元のチューナーの動作確認の一覧: [チューナー動作確認一覧](https://waya0125.github.io/tuners/)
 
 ## 必要なもの
 
 - [Zadig](https://zadig.akeo.ie/)（WinUSB ドライバーの割り当てに使う）
-- 純正ドライバーに入っているファームウェア `NXP7164F_052204BB.bin`
-  - SHA-256: `162323cdb0fef9a5b0814a08a23dd8d437c2e9c0bc8803d88a9d2a4c0b91341f`
+- 純正ドライバーに入っているファームウェア `NXP7164F_052204BB.bin` SHA-256: `162323cdb0fef9a5b0814a08a23dd8d437c2e9c0bc8803d88a9d2a4c0b91341f`(HZ,HZ2)
+                                       `NXP7164F_052E04BB.bin` SHA-256: `48b61252d54313f88385ba7257e488d8e9faa7d4d73f8a06be55e0969f930e7e`(HZ3)
+
   - 純正ドライバーの入手元: [製品ページ](https://www.iodata.jp/product/av/tidegi/gv-mvphz/)・[サポートライブラリ](https://www.iodata.jp/lib/product/g/2095.htm)
 
 ファームウェアはメーカーの著作物なので、このリポジトリには含めていません。
 
 ## 入手
 
-[Releases](https://github.com/waya0125/BonDriver_GVMVPHZ/releases) から、x64 版と x86 版の DLL を入手できます。
+[Releases](https://github.com/disk4418/BonDriver_GVMVPHZ_HZ2_HZ3/releases) から、x64 版と x86 版の DLL を入手できます。
 
 ## 準備
 
@@ -48,7 +48,7 @@ B-CAS の復号は、元と同じく本体のスロットのカードで行い�
    - 電源を入れた直後の DFU 状態でも、ファームウェアを送ったあとの通常の状態でも、USB ID は `04bb:0522` です。  
      初回のファームウェア転送のあとに、またドライバーが割り当てられていない状態になった場合は、通常の状態でも同じように WinUSB を割り当ててください。
 2. **ファームウェアを置く**
-   - `NXP7164F_052204BB.bin` を、`BonDriver_GVMVPHZ.dll` と同じフォルダーに置きます。  
+   - `NXP7164F_XXXXXXXX.bin` を、`BonDriver_GVMVPHZ.dll` と同じフォルダーに置きます。  
      環境変数 `GVMVPHZ_FW_PATH` / `GVMVP_FW_PATH` でも指定できます。
    - 電源を入れた直後（コールド・DFU 状態）でも、DLL が自動で転送します。
 3. **TVTest・EDCB に置く**
@@ -103,7 +103,7 @@ cmake --build build-x86 --config Release
 
 ## 注意事項
 
-- GV-MVP/HZ は地デジ専用です。BS・CS は受けられません。
+- GV-MVP/HZ,HZ2,HZ3 は地デジ専用です。BS・CS は受けられません。
 - バスパワーで最大 500mA を使います。  
   ハブ経由でほかの機器と同時につなぐ場合は、電源の容量に気をつけてください。
 
