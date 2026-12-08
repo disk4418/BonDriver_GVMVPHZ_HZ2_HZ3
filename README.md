@@ -9,7 +9,7 @@ WinUSB で機器を直接操作するので、純正ドライバーは不要で�
 | 機種 | USB ID | 放送波 | B-CAS | 対応 Windows | 詳細・動作確認 |
 |---|---|---|---|---|---|
 | I-O DATA GV-MVP/HZ・HZ2 | `04bb:0522` | 地デジ（1 チューナー） | 本体のスロット | 11（x64 で実機確認済み。10・x86 はビルド確認のみ） | [docs/GV-MVP-HZ.md](docs/GV-MVP-HZ.md)・[HZ2 の追加分](docs/GV-MVP-HZ2.md) |
-| I-O DATA GV-MVP/HZ3 | `04bb:052e` | 地デジ（1 チューナー） | 本体のスロット | 初期化・選局ロック確認済み。内蔵カードでのTVTest復号は未確認 | [docs/GV-MVP-HZ3.md](docs/GV-MVP-HZ3.md) |
+| I-O DATA GV-MVP/HZ3 | `04bb:052e` | 地デジ（1 チューナー） | 本体のスロット | TVTestでの受信は確認済、復号は未確認 | [docs/GV-MVP-HZ3.md](docs/GV-MVP-HZ3.md) |
 
 ## この版の追加機能（GV-MVP/HZ2 向け）
 
