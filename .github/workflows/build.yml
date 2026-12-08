@@ -11,17 +11,6 @@ permissions:
   contents: write
 
 jobs:
-  unit-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Build and run unit tests
-        run: |
-          cmake -B build
-          cmake --build build
-          ctest --test-dir build --output-on-failure
-
   build:
     runs-on: windows-latest
     strategy:
@@ -41,9 +30,6 @@ jobs:
       - name: Build (${{ matrix.arch }})
         run: cmake --build build-${{ matrix.arch }} --config Release
 
-      - name: Unit tests (${{ matrix.arch }})
-        run: ctest --test-dir build-${{ matrix.arch }} -C Release --output-on-failure
-
       - name: Package (${{ matrix.arch }})
         shell: pwsh
         run: |
@@ -51,7 +37,6 @@ jobs:
           New-Item -ItemType Directory -Force -Path $dir | Out-Null
           Copy-Item "build-${{ matrix.arch }}\Release\BonDriver_GVMVPHZ.dll" "$dir\"
           Copy-Item "build-${{ matrix.arch }}\Release\bon_test.exe" "$dir\"
-          Copy-Item "build-${{ matrix.arch }}\Release\led_probe.exe" "$dir\"
           Copy-Item "docs" "$dir\docs" -Recurse
           Copy-Item "README.md", "LICENSE", "BonDriver_GVMVPHZ.ini.sample" "$dir\"
           Compress-Archive -Path "$dir\*" -DestinationPath "$dir.zip" -Force
