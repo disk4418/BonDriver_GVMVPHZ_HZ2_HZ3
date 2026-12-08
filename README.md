@@ -1,9 +1,5 @@
 # BonDriver_GVMVPHZ_HZ2_Hz3
 
-## クレジット / 謝辞
-
-このリポジトリは、waya0125氏の [BonDriver_GVMVPHZ](https://github.com/waya0125/BonDriver_GVMVPHZ) をベースに作成しています。
-
 I-O DATA の USB テレビチューナー GV-MVP/HZ を、Windows の TVTest・EDCB で使う BonDriver（`IBonDriver2`）です。  
 WinUSB で機器を直接操作するので、純正ドライバーは不要です。  
 本体のスロットに挿した B-CAS カードで復号された TS を出すので、外付けのカードリーダーや `B25Decoder` も不要です。
@@ -107,7 +103,11 @@ cmake --build build-x86 --config Release
 - バスパワーで最大 500mA を使います。  
   ハブ経由でほかの機器と同時につなぐ場合は、電源の容量に気をつけてください。
 
-## ライセンス・出典
+## クレジット / 謝辞
+
+このリポジトリは、waya0125氏の [BonDriver_GVMVPHZ](https://github.com/waya0125/BonDriver_GVMVPHZ) をベースに作成しています。
+
+## ライセンス
 
 - MIT License（[LICENSE](./LICENSE)）
-- IVDRM のセッション制御と TS の復号の手順は、nuIlpointer 氏の [BonDriver_GVMVPVZ](https://github.com/nuIlpointer/BonDriver_GVMVPVZ)（MIT）を参考にしています。
+
