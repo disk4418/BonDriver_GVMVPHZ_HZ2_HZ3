@@ -28,8 +28,6 @@ DLL の既定値として組み込んであります。INI は不要で、書い
 | `LedUnit` `LedPin` / `Led2Unit` `Led2Pin` | LED をつなぐ GPIO |
 | `LedActiveLow` / `Led2ActiveLow` | 0 で点灯する配線なら 1 |
 
-この配布版にはGPIO探索用ツールは含めません。LED GPIOを変更する場合は、対応機種の既知の配線情報を確認してINIで上書きしてください。
-
 ## 4. 読み込み（チューナーを開く）の高速化
 | 場所 | 前 | 今 |
 |---|---|---|
