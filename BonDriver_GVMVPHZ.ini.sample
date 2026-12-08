@@ -1,0 +1,49 @@
+; BonDriver_GVMVPHZ の設定ファイル（サンプル）
+; DLL と同じフォルダーに、DLL と同じ名前で拡張子を .ini にして置きます。
+;   例: BonDriver_GVMVPHZ.dll   -> BonDriver_GVMVPHZ.ini
+;       BonDriver_GVMVPHZ-1.dll -> BonDriver_GVMVPHZ-1.ini
+; ファイルが無い場合は、すべて下の既定値で動きます。
+; 【この版】LED は INI が無くても DLL 内の既定値（POWER=unit2/pin22 開いている間点灯、
+;   REC=unit2/pin2 受信中点灯）で動きます。消すときは LedMode=off / Led2Mode=off。
+
+[GVMVPHZ]
+; 複数台つないでいるときに使う機器
+;   0 以上 : その番号の機器を開く（0 始まり。Windows が列挙した順番）
+;   -1     : ほかのアプリが使っていない機器を自動で選ぶ
+; 既定は 0（1 台目）
+DeviceIndex=0
+
+; ---- 以下は通常は変更不要（Bulk 転送の調整用）----
+; TS 受信に同時に出しておく Bulk 転送の数（1〜64、既定 8）
+;UrbCount=8
+; Bulk 転送 1 回あたりのバイト数（512〜1048576、既定 32768）
+; エンドポイントの wMaxPacketSize の倍数でない場合は、倍数に切り上げて使います
+;UrbSize=32768
+
+; ---- 本体の LED ----
+; LedMode : off / open（チューナーを開いている間点灯）/ lock（受信ロック中は点灯、選局中は点滅）/
+;           stream（受信中だけ点灯）
+; LedUnit / LedPin : LED をつなぐ GPIO。機種ごとに調べる必要があります。
+; 3項目すべて設定したときだけ動作します。
+; LedActiveLow : LED が 0 で点灯する配線なら 1
+;LedMode=off
+;LedUnit=
+;LedPin=
+;LedActiveLow=0
+
+; ---- 2つ目の LED（Led2*）。項目の意味は LedMode などと同じ ----
+; GV-MVP/HZ2 の実測例: POWER = unit 2 pin 22、REC = unit 2 pin 2
+;LedMode=open
+;LedUnit=2
+;LedPin=22
+;Led2Mode=stream
+;Led2Unit=2
+;Led2Pin=2
+
+; ---- GV-MVP/HZ3（実機確認値。docs/GV-MVP-HZ3.md を参照）----
+; 復調器の I2C を受け持つ機器内のユニット番号
+;Hz3DemodUnit=5
+; リセット用 GPIO のユニット番号（既定 2）
+;Hz3GpioUnit=2
+; チューナーの種類: auto / 0=SMT-LJ100 / 1=SMT-LJ101 / 2=SMT-MJ110 / 3=SMT-MJ111
+;Hz3TunerType=3
