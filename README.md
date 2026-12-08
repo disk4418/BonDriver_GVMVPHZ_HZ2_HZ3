@@ -1,4 +1,4 @@
-# BonDriver_GVMVPHZ_HZ2_Hz3
+# BonDriver_GVMVPHZ_HZ2_HZ3
 
 I-O DATA の USB テレビチューナー GV-MVP/HZ を、Windows の TVTest・EDCB で使う BonDriver（`IBonDriver2`）です。  
 WinUSB で機器を直接操作するので、純正ドライバーは不要です。  
