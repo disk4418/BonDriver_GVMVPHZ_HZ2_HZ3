@@ -25,8 +25,8 @@ B-CAS の復号は、元と同じく本体のスロットのカードで行い�
 ## 必要なもの
 
 - [Zadig](https://zadig.akeo.ie/)（WinUSB ドライバーの割り当てに使う）
-- 純正ドライバーに入っているファームウェア `NXP7164F_052204BB.bin` SHA-256: `162323cdb0fef9a5b0814a08a23dd8d437c2e9c0bc8803d88a9d2a4c0b91341f`(HZ,HZ2)
-                                       `NXP7164F_052E04BB.bin` SHA-256: `48b61252d54313f88385ba7257e488d8e9faa7d4d73f8a06be55e0969f930e7e`(HZ3)
+- 純正ドライバーに入っているファームウェア HZ,HZ2用 `NXP7164F_052204BB.bin` SHA-256: `162323cdb0fef9a5b0814a08a23dd8d437c2e9c0bc8803d88a9d2a4c0b91341f`
+HZ3用 `NXP7164F_052E04BB.bin` SHA-256: `48b61252d54313f88385ba7257e488d8e9faa7d4d73f8a06be55e0969f930e7e`
 
   - 純正ドライバーの入手元: [製品ページ](https://www.iodata.jp/product/av/tidegi/gv-mvphz/)・[サポートライブラリ](https://www.iodata.jp/lib/product/g/2095.htm)
 
